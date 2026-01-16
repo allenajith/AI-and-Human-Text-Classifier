@@ -1,0 +1,6 @@
+aitextdataset.csv
+
+model.pkl
+vectorizer.pkl
+
+venv/
