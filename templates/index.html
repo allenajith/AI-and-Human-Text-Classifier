@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Text Detector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow">AI-Text-Classifier</div>
+      <h1>AI-Generated Text Detector</h1>
+      <p class="subtitle">Paste text, run the model, and get a fast classification result from your already-trained files. The interface stays lightweight and uses the same inference logic you already built.</p>
+    </section>
+
+    <section class="card">
+      <div class="scanline"></div>
+      <div class="card-inner">
+        <form method="post" class="form-grid">
+          <div>
+            <label for="text">Text to analyze</label>
+            <textarea id="text" name="text" placeholder="Paste text here...">{{ text }}</textarea>
+          </div>
+
+          <div class="actions">
+            <div class="helper">Tip: longer passages usually give the model more signal.</div>
+            <button type="submit">Detect text origin</button>
+          </div>
+        </form>
+
+        {% if result %}
+          <div class="result-wrap">
+            <div class="result-label">Prediction</div>
+            <div class="result">{{ result }}</div>
+          </div>
+        {% else %}
+          <div class="result-wrap">
+            <div class="empty-state">Your prediction will appear here after you click Detect.</div>
+          </div>
+        {% endif %}
+      </div>
+    </section>
+  </main>
+</body>
+</html>

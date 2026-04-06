@@ -1,5 +1,8 @@
+from flask import Flask, request, render_template
 import joblib
 import re
+
+app = Flask(__name__)
 
 # Load model and vectorizer
 model = joblib.load("model.pkl")
@@ -16,23 +19,21 @@ def predict_text_origin(text):
     cleaned = clean_text(text)
     vec = vectorizer.transform([cleaned])
     prediction = model.predict(vec)[0]
+    return "AI-generated text" if prediction == 1 else "Human-written text"
 
-    # Debug: Check decision function scores (for LinearSVC)
-    if hasattr(model, 'decision_function'):
-        decision_score = model.decision_function(vec)[0]
-        print(f"DEBUG: Prediction={prediction}, Decision Score={decision_score:.4f}")
-        # Positive score means AI-generated, negative means human-written
-    
+@app.route("/", methods=["GET", "POST"])
+def index():
+    text = ""
+    result = ""
+    if request.method == "POST":
+        text = request.form.get("text", "")
+        if text.strip():
+            result = predict_text_origin(text)
+        else:
+            result = "Please enter some text to analyze."
+    return render_template("index.html", text=text, result=result)
 
-    if prediction == 1:
-        return "AI-generated text"
-    else:
-        return "Human-written text"
 
-# Simple loop for testing
 if __name__ == "__main__":
-    while True:
-        text = input("\nEnter text (or 'quit' to stop): ")
-        if text.lower() == "quit":
-            break
-        print(predict_text_origin(text))
+    app.run(debug=True)
+
